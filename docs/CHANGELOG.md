@@ -6,6 +6,9 @@ All notable changes are documented here. The format follows Keep a Changelog, an
 
 ### Added
 
+- Added an optional worked probe for process adherence and independent handoff
+  verification, optional requirement-level handoff evidence and delegated
+  revocation timing checks, and annotated sources for the related research.
 - Added optional agent-to-agent delegation guidance with bounded authority at
   each hop, runtime verification, traceable decisions, and a worked example
   for staging-only release-candidate verification.

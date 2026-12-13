@@ -112,6 +112,12 @@ Verification levels required: `{{SIMULATED_COMPONENT_PACKAGED_INTEGRATION_REPRES
 
 Evidence at one level does not establish a claim assigned to another level.
 
+When a project chooses to check an approved process requirement, record the
+observable steps and supporting evidence separately from the functional
+result. For example, link the baseline and candidate test results and show
+their order when the process calls for reproducing a defect before editing.
+See the [optional worked probe](../AiReady.md#optional-worked-probe-for-process-and-handoff-verification).
+
 ## Execution results
 
 | Command/procedure | Working scope | Environment/tool versions | Exit/result | Failures/skips/reruns | Evidence/limitations |
@@ -138,3 +144,12 @@ approval reference when applicable. When the handoff delegates restricted
 access or a consequential action, use the
 [delegated-action controls](CONTROLLED_AI_ACTION.md#delegated-actions) to
 verify its authority independently of the handoff summary.
+
+Where a handoff benefits from requirement-level tracking, reuse the task's
+existing traceability record or capture these links with the exact revision
+or candidate. Preserve open or unverified items and their owners so the
+receiving agent can follow up.
+
+| Requirement and authoritative source version | Revision or candidate | Status and verification evidence | Open question or follow-up owner |
+| --- | --- | --- | --- |
+| `{{REQUIREMENT_ID_AND_SOURCE_VERSION}}` | `{{REVISION_OR_CANDIDATE_ID}}` | `{{RESULT_AND_EVIDENCE_OR_UNVERIFIED}}` | `{{QUESTION_AND_OWNER_OR_NONE}}` |

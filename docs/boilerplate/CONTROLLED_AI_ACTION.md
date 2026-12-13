@@ -162,6 +162,27 @@ production request is denied under the staging grant and requires separate
 release authority. If the approval expires or is revoked while the handoff is
 queued, the receiving control denies the check and records the denial.
 
+### Optional revocation timing check
+
+Consider this check when queued or multi-hop work may encounter a delay in
+propagating an upstream revocation. Record the project's expected maximum time
+from effective revocation at the authority source to enforcement at each
+relevant downstream point. State what happens to queued or in-progress work
+and apply the existing stop and escalation rule when current authority cannot
+be verified.
+
+In an authorised test environment, revoke an upstream test grant and record
+the effective revocation time. Use enforcement events or appropriately spaced
+checks to observe when downstream requests are first denied because of the
+revocation and confirm they remain denied over the test period. Record the
+expected bound, observed interval, and timing or sampling limits. Check queued
+work and an unavailable authority source where they are relevant. A measured
+result describes the tested path and conditions.
+
+| Revocation source and effective time | Enforcement point and expected maximum interval | First observed revocation denial and elapsed time | Queued work, unavailable state, and evidence |
+| --- | --- | --- | --- |
+| `{{SOURCE_GRANT_REFERENCE_AND_TIME}}` | `{{POINT_AND_EXPECTED_MAXIMUM_INTERVAL}}` | `{{DENIAL_TIME_INTERVAL_AND_MEASUREMENT_LIMITS}}` | `{{DECISIONS_AND_EVIDENCE_REFERENCES}}` |
+
 ## Action evidence ledger
 
 | Action ID | Proposal/context/state identifiers | Validation and policy result | Approval identity/scope/time | Execution identity/time | Actual effect | Verification/reconciliation | Failure/recovery | Evidence location |

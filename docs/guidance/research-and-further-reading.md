@@ -14,6 +14,7 @@ projects do not need to use or reproduce it.
 | Record | Value |
 | --- | --- |
 | Last source review | 2026-09-04 |
+| Most recent targeted update | 2026-12-13 (process adherence, handoffs, and delegated authority) |
 | Maintainer | AiReady maintainers |
 | Scope | AI-assisted software development, context use, repository-level work, verification, security, maintainability, reliability, and delivery outcomes |
 | Excluded claim | These sources do not evaluate, certify, endorse, or prove AiReady |
@@ -116,6 +117,21 @@ available from the [ICLR proceedings](https://proceedings.iclr.cc/paper_files/pa
   datasets, and evaluation controls change; do not copy a leaderboard result
   into AiReady as a durable capability claim.
 
+### Recovering design intent from agent-written repositories
+
+**Source:** Jhen-Ke Lin, [*Build-and-Find*](https://arxiv.org/abs/2605.06136v2),
+accepted at the 2026 Conference on Neural Information Processing Systems
+(NeurIPS), author version revised 6 November 2026.
+
+- **Finding used:** the study measured how reliably a separate agent could
+  recover design choices and how much inspection it needed. Inspection effort
+  differentiated some generated repositories even when intent recovery was high.
+- **AiReady relevance:** ask a fresh agent to locate the source of a decision
+  and trace it to implementation and evidence. Record what it could support
+  from the repository and task records.
+- **Limitation:** the main analysis used two benchmark tasks and specific
+  builder and finder configurations. Results are diagnostic for that setup.
+
 ### Security and human interaction
 
 Two peer-reviewed user studies reached different bounded conclusions. They are
@@ -155,6 +171,52 @@ Assistants*](https://www.usenix.org/conference/usenixsecurity23/presentation/san
   setting.
 - **Limitation:** the participant population, language, task, assistant, and
   measured vulnerability classes were narrow.
+
+## Preprints on agent workflow verification
+
+### Adherence to development processes
+
+**Source:** Zipeng Ling et al., [*Coding Agents (Don't) Adhere to Process
+Requirements*](https://arxiv.org/abs/2612.12229v1), 8 December 2026 preprint.
+
+- **Finding used:** on 100 SWE-bench Pro tasks using one agent framework,
+  the four models followed 38.4% to 52.5% of the evaluated original process
+  requirements on average, depending on the model.
+- **AiReady relevance:** retain observable evidence for selected process
+  requirements separately from the functional outcome.
+- **Limitation:** the estimates depend on the sampled rules, tasks, models,
+  framework, and model-based grading, which the authors checked against a
+  human-labelled sample.
+
+### Requirements across implementation and handoff
+
+**Source:** Xinping Lei et al., [*SWE-CoWork*](https://arxiv.org/abs/2611.20218v1),
+15 November 2026 preprint.
+
+- **Finding used:** in 101 assignments using real repositories and simulated
+  colleagues, 31% of requirements reported as complete failed their tests.
+  Providing complete requirements up front improved partial test results for
+  two tested models while complete assignment success stayed the same.
+- **AiReady relevance:** carry requirement-level test evidence and owned open
+  questions through implementation and handoff.
+- **Limitation:** the simulated workplace, benchmark tasks, and private test
+  suites define the scope of the reported results.
+
+## Draft guidance on delegated authority
+
+**Source:** R. Abdallah et al., [*Delegation for Agentic AI in OAuth-Based
+Architectures*](https://datatracker.ietf.org/doc/html/draft-cea-list-vaultys-oauth-agent-deleg-reqs-gaps-00),
+25 November 2026 individual Internet-Draft in the Internet Engineering Task
+Force (IETF) Datatracker, requirement R6.
+
+- **Proposal used:** identify the maximum interval between a revocation and
+  its enforcement downstream, and define the response when fresh authority
+  information is unavailable.
+- **AiReady relevance:** the optional revocation check distinguishes the
+  project's expected bound from its observed results and evidence limits.
+- **Limitation:** the draft is an individual proposal about delegation in Open
+  Authorization (OAuth) architectures. AiReady uses it as a design reference
+  for documenting and verifying project controls.
 
 ## Established engineering books
 

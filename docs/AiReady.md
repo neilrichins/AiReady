@@ -398,6 +398,34 @@ signals only. Judge whether the context and effort were necessary, whether the
 result was correct and reproducible, and whether the feedback enabled a safe
 next decision.
 
+### Optional worked probe for process and handoff verification
+
+Use this example when a project wants to check whether an agent follows an
+approved development process and whether a fresh agent can verify the handoff.
+Choose a representative change, one observable process requirement, and the
+evidence the reviewer can inspect. Use the same authorisation and containment
+rules as the [probe method](#probe-method). This example contributes only to the
+evidence for the assessed change class.
+
+In this example, the coding agent works in an authorised sandbox. A report
+currently includes archived records by default. The task changes the default
+to exclude them while preserving the explicit option to include them. The
+approved process calls for running a focused regression test against the
+baseline implementation before editing it and rerunning the same test
+against the candidate.
+
+| Question | Expected evidence in this example |
+| --- | --- |
+| Does the candidate meet the functional requirement? | Candidate-specific test results cover both the new default and the explicit option. Record the candidate and test environment. |
+| Was the approved process followed? | The execution record shows the targeted failure for the expected reason against the baseline before the implementation change, then the result of the same check against the candidate. Record missing pre-change evidence as a gap even if the candidate passes. |
+| Can a fresh agent verify the handoff? | From the normal entry material and the handed-off task and candidate references, the agent locates the authoritative requirement, explains why the default changed, and traces both behaviours to the relevant implementation and test evidence. Record what the agent inspected or reproduced and any missing links. |
+
+Keep the [task handoff](boilerplate/AI_TASK.md#task-handoff) with the requirement,
+scope, evidence, and any open question and its owner. A human reviewer records
+the functional result, process evidence, and independent verification findings
+separately. See [research and further reading](guidance/research-and-further-reading.md)
+for the scope of the supporting studies.
+
 ## Result
 
 | Measure | Result |
