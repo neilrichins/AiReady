@@ -82,6 +82,12 @@ conflicting, incomplete, unavailable, and stale context where those states can
 change the result. Do not hide material uncertainty behind a single confidence
 or quality label.
 
+For context passed between agents, identify its originating sources and
+versions, material omissions, and the receiving agent's permitted access. Use
+approved references for restricted content. A handoff summary can point to an
+approval record. Verify authority for consequential delegated access or
+actions through the [delegated-action controls](CONTROLLED_AI_ACTION.md#delegated-actions).
+
 ## Quality, freshness, and reconciliation
 
 | Concern/invariant | Required result/tolerance | Check and frequency/trigger | Effective result | Evidence | Failure response | Owner |

@@ -6,6 +6,9 @@ All notable changes are documented here. The format follows Keep a Changelog, an
 
 ### Added
 
+- Added optional agent-to-agent delegation guidance with bounded authority at
+  each hop, runtime verification, traceable decisions, and a worked example
+  for staging-only release-candidate verification.
 - Added optional governed-AI-context and controlled-AI-action boilerplates for
   projects that need source, semantic, quality, freshness, lineage, access,
   stale-state, fresh-precondition, approval, idempotency, reconciliation, audit,
