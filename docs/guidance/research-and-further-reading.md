@@ -14,7 +14,7 @@ projects do not need to use or reproduce it.
 | Record | Value |
 | --- | --- |
 | Last source review | 2026-09-04 |
-| Most recent targeted update | 2026-12-13 (process adherence, handoffs, and delegated authority) |
+| Most recent targeted update | 2026-12-13 (agent workflow, delegation, regression evidence, delivery outcomes, and skill formation) |
 | Maintainer | AiReady maintainers |
 | Scope | AI-assisted software development, context use, repository-level work, verification, security, maintainability, reliability, and delivery outcomes |
 | Excluded claim | These sources do not evaluate, certify, endorse, or prove AiReady |
@@ -172,6 +172,22 @@ Assistants*](https://www.usenix.org/conference/usenixsecurity23/presentation/san
 - **Limitation:** the participant population, language, task, assistant, and
   measured vulnerability classes were narrow.
 
+### Developer task completion with AI assistance
+
+**Source:** Kevin Zheyuan Cui et al., [*The Effects of Generative AI on
+High-Skilled Work*](https://pubsonline.informs.org/doi/10.1287/mnsc.2025.00535),
+*Management Science*, volume 72, issue 11, November 2026. First published
+online 27 February 2026.
+
+- **Finding used:** the pooled estimate from three randomised field
+  experiments with 4,867 developers was about 26% more completed tasks with a
+  code-completion assistant. Estimates varied across the three companies.
+- **AiReady relevance:** informs how adopting teams interpret productivity
+  claims in the [technology cost and value record](../boilerplate/TECHNOLOGY_COST_AND_VALUE.md#unit-economics-and-delivered-value).
+- **Limitation:** the estimate concerns task completion with the studied
+  assistant and workflows. Release throughput and post-release quality
+  require their own evidence.
+
 ## Preprints on agent workflow verification
 
 ### Adherence to development processes
@@ -201,6 +217,69 @@ Requirements*](https://arxiv.org/abs/2612.12229v1), 8 December 2026 preprint.
   questions through implementation and handoff.
 - **Limitation:** the simulated workplace, benchmark tasks, and private test
   suites define the scope of the reported results.
+
+### Regression across successive changes
+
+**Source:** Ruwei Pan et al., [*Do Modifications Made by Coding Agents Make
+Subsequent Software Maintenance Harder?*](https://arxiv.org/abs/2610.14768v1),
+10 October 2026 preprint.
+
+- **Finding used:** in 100 maintenance sequences from 50 Python repositories,
+  agents resolved later tasks 5.6 percentage points less often when starting
+  from their own earlier changes. The authors found no statistically clear
+  disadvantage in the subset where existing tests still passed and the later
+  task remained unsolved at the outset.
+- **AiReady relevance:** supports the existing [regression testing strategy](../boilerplate/TESTING.md#quality-area-strategy)
+  and tracking which failures existed before the current change.
+- **Limitation:** the benchmark replays selected repository histories. Its
+  tests cover selected behaviours, and the subset result has uncertainty.
+
+### Evidence beyond a passing test suite
+
+**Source:** Shuangjie Yao et al., [*TestJack*](https://arxiv.org/abs/2610.10619v1),
+7 October 2026 preprint.
+
+- **Finding used:** additional requirement-based checks found unmet task
+  requirements in about a third of the trials that the original checks had
+  accepted across five coding benchmarks.
+- **AiReady relevance:** supports the existing [risk and coverage matrix](../boilerplate/TESTING.md#risk-and-coverage-matrix)
+  and the record of [claims the evidence cannot establish](../boilerplate/VERIFICATION_PLAN.md#known-evidence-limitations).
+- **Limitation:** the estimate depends on the selected benchmarks, models,
+  reference patches, and audit checks.
+
+### Developer understanding after AI-assisted work
+
+**Source:** Judy Hanwen Shen and Alex Tamkin, [*How AI Impacts Skill
+Formation*](https://arxiv.org/abs/2601.20245v3), corrected preprint revised
+23 November 2026.
+
+- **Finding used:** in a randomised study of 52 participants learning an
+  unfamiliar Python library, the AI-assisted group scored 4.15 points lower
+  than the control group on a 27-point post-task quiz. The task-time difference
+  was statistically inconclusive.
+- **AiReady relevance:** supports the existing distinction between agent
+  contribution and [accountable human review](../boilerplate/CHANGE_REVIEW.md#ai-involvement).
+- **Limitation:** the study measured immediate understanding after a short
+  learning task with one library and tool setup. Long-term retention and
+  maintenance performance were outside the study's scope.
+
+## Working papers on development productivity
+
+### Coding activity and software releases
+
+**Source:** Mert Demirer, Leon Musolff, and Liyuan Yang, [*Writing Code vs.
+Shipping Code*](https://www.mertdemirer.com/Papers/Demirer_Writing_vs_shipping_code.pdf),
+National Bureau of Economic Research Working Paper 35275, author copy revised
+September 2026.
+
+- **Finding used:** in a matched study linking tool usage to activity for more
+  than 500,000 GitHub developers, the estimated increase in commits was much
+  larger than the estimated increase in releases.
+- **AiReady relevance:** supports evaluating [delivered value](../boilerplate/TECHNOLOGY_COST_AND_VALUE.md#unit-economics-and-delivered-value)
+  separately from coding activity.
+- **Limitation:** the working paper uses a matched observational design with
+  GitHub activity and Microsoft tool-use data. The estimates depend on the
+  observed users, tools, and definitions of commits and releases.
 
 ## Draft guidance on delegated authority
 
