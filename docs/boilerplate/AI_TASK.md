@@ -128,3 +128,13 @@ Evidence at one level does not establish a claim assigned to another level.
 - Known limitations/follow-up: `{{ITEMS_AND_OWNERS}}`.
 - Actual billable resources, usage/cost, expiry, and cleanup result: `{{RESULT_OR_NOT_APPLICABLE}}`.
 - Reviewer decision/date: `{{DECISION}}`.
+
+### Task handoff
+
+When another agent takes over, link the task and exact repository revision or
+candidate, authoritative requirements, agreed scope, completed checks and
+results, open questions, and the next step or stop condition. Carry the
+approval reference when applicable. When the handoff delegates restricted
+access or a consequential action, use the
+[delegated-action controls](CONTROLLED_AI_ACTION.md#delegated-actions) to
+verify its authority independently of the handoff summary.

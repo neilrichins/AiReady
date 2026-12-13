@@ -2,9 +2,9 @@
 
 Use this optional record when an artificial intelligence (AI) system or agent
 can propose or perform an action that changes an external, shared, operational,
-customer, financial, communication, infrastructure, or production system. Do
-not require it for read-only AI use or ordinary source edits already controlled
-by the project's development workflow.
+customer, financial, communication, infrastructure, or production system, or
+when a handoff delegates access to restricted data. Ordinary read-only work
+and source edits can use the project's existing development controls.
 
 This record defines a controlled action path. It does not grant authority,
 approve an action, require direct AI write access, or prescribe a workflow
@@ -119,6 +119,49 @@ authority, or treat technical validation as human approval. Where staffing
 prevents separation, record the constraint, compensating control, risk owner,
 and review trigger.
 
+## Delegated actions
+
+Use this section when a handoff delegates access to restricted data or a
+consequential action to another agent. For ordinary development
+handoffs, use the [AI-assisted task record](AI_TASK.md#task-handoff). Use the
+[governed context record](GOVERNED_AI_CONTEXT.md#context-delivery-contract) for
+the scope, provenance, and freshness of information passed between agents.
+
+- Record the originating human approval or accountable owner-approved policy,
+  and bind the delegation to the task, permitted action, exact target and
+  environment, and validity period. Keep context and evidence references in
+  the handoff. Resolve authority from the approved authorisation source.
+- At each hop, identify the sending and receiving agents and verify the
+  sender's authority to delegate. Limit the receiving agent to the overlap
+  of the original grant, the sender's current delegable scope, the receiving
+  agent's permissions, and applicable policy. Allow onward delegation only
+  when the grant explicitly permits it and sets a depth limit. A wider scope
+  needs separate authorisation from the accountable authority.
+- At the receiving enforcement point, check the delegation and applicable
+  policy immediately before each consequential access or action. Stop and
+  escalate if the grant or an upstream authorisation has expired, been revoked,
+  or cannot be verified, or if the request exceeds scope. Keep any required
+  human checkpoint bound to the exact action and target.
+- Link each handoff and its policy decision to the originating grant and the
+  [action evidence ledger](#action-evidence-ledger). Protect the record so
+  that material changes are detectable. Record references to grants and
+  approvals without forwarding or logging credentials or restricted payloads.
+
+| Handoff and parent references | Originating approval or policy | Sending and receiving agents | Delegated action, target, limits, and validity | Onward delegation and revocation | Policy decision and action evidence |
+| --- | --- | --- | --- | --- | --- |
+| `{{HANDOFF_PARENT_AND_TASK_IDS}}` | `{{APPROVAL_OR_POLICY_VERSION}}` | `{{SENDER_AND_RECEIVER_IDS}}` | `{{SCOPE_TARGET_AND_EXPIRY}}` | `{{ONWARD_SCOPE_DEPTH_AND_REVOCATION_SOURCE}}` | `{{DECISION_REASON_TIME_AND_LEDGER_ID}}` |
+
+### Example of delegated staging verification
+
+A coding agent hands an exact release candidate to a verification agent. The
+handoff carries the candidate identifier, the permitted staging check and
+target, and the approval reference. The receiving control verifies the grant
+before the verification agent runs the approved check against that candidate
+in staging. The ledger records the policy decision and the check result. A
+production request is denied under the staging grant and requires separate
+release authority. If the approval expires or is revoked while the handoff is
+queued, the receiving control denies the check and records the denial.
+
 ## Action evidence ledger
 
 | Action ID | Proposal/context/state identifiers | Validation and policy result | Approval identity/scope/time | Execution identity/time | Actual effect | Verification/reconciliation | Failure/recovery | Evidence location |
@@ -141,6 +184,16 @@ restricted payloads merely to create an audit trail.
 | Invalid, unauthorised, excessive, or wrong-target action | `{{EXPECTED}}` | `{{METHOD}}` | `{{RESULT}}` | `{{EVIDENCE}}` | `{{OWNER_ACTION}}` |
 | Dependency, policy, approval, or verification unavailable | `{{EXPECTED}}` | `{{METHOD}}` | `{{RESULT}}` | `{{EVIDENCE}}` | `{{OWNER_ACTION}}` |
 | Recovery, reversal, or compensation | `{{EXPECTED}}` | `{{METHOD}}` | `{{RESULT}}` | `{{EVIDENCE}}` | `{{OWNER_ACTION}}` |
+
+When delegated actions apply, verify the following in a representative,
+authorised environment. Record the actual result and evidence for each case.
+
+| Scenario | Expected control/result | Actual result | Evidence |
+| --- | --- | --- | --- |
+| Valid delegated request | The exact action runs within the approved target and scope. The ledger records the actual result. | `{{RESULT}}` | `{{EVIDENCE}}` |
+| Wider target, scope, or onward delegation | The receiving control denies the request before the affected access or action, even when the recipient has broader permissions. | `{{RESULT}}` | `{{EVIDENCE}}` |
+| Expired, revoked, or unverifiable authority | The receiving control denies the access or action, including when authority changes after the handoff was queued. | `{{RESULT}}` | `{{EVIDENCE}}` |
+| Reconstruction of an allowed or denied request | A reviewer can trace the originating authority, each handoff, the policy decision, and the actual outcome or denial. | `{{RESULT}}` | `{{EVIDENCE}}` |
 
 ## Monitoring, incidents, and change triggers
 
