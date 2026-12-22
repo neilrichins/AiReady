@@ -4,6 +4,22 @@ All notable changes are documented here. The format follows Keep a Changelog, an
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-22
+
+### Upgrading from 1.x
+
+- Keep completed assessments and decisions as historical evidence. At the
+  next assessment, record the AiReady framework version or commit and the
+  interpretation contract version used.
+- Review existing evidence against the updated [hard blockers](AiReady.md#hard-blockers)
+  and scored controls, including access to authoritative requirements and
+  representative [fresh-context probes](AiReady.md#probe-method). Record the
+  evidence-supported recommendation and the Product Owner's decision.
+- [Compare with a prior assessment](AiReady.md#comparison-with-the-previous-assessment)
+  when the system boundary, intended use, scoring method, and evidence standard
+  are sufficiently comparable. Otherwise record the reasons and establish a
+  new baseline.
+
 ### Added
 
 - Added an optional worked probe for process adherence and independent handoff
